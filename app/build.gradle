@@ -1,0 +1,43 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'de.ben.leseapp'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'de.ben.leseapp'
+        minSdk 26
+        targetSdk 34
+        versionCode 1
+        versionName '1.0'
+    }
+
+    // Fester Schlüssel, damit neue Versionen sich über alte installieren lassen
+    signingConfigs {
+        release {
+            storeFile file('lese-app.keystore')
+            storePassword 'leseapp123'
+            keyAlias 'leseapp'
+            keyPassword 'leseapp123'
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.release
+        }
+    }
+
+    lint {
+        checkReleaseBuilds false
+        abortOnError false
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
